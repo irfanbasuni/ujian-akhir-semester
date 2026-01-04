@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Detail Produk - Techno Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="Image/jpeg" href="gambar/logoo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS SAMA DENGAN SEBELUMNYA --- */
+        :root { --primary: #2563eb; --primary-dark: #1d4ed8; --dark: #1f2937; --darker: #111827; --light: #f9fafb; --gray: #6b7280; --success: #10b981; --danger: #ef4444; --warning: #f59e0b; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--darker); color: var(--light); line-height: 1.6; }
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Header */
+        .header { background-color: rgba(17, 24, 39, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .navbar { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
+        .logo { font-size: 1.8rem; font-weight: 800; text-decoration: none; color: var(--light); white-space: nowrap; }
+        .logo span { color: var(--primary); }
+        .search-box { display: flex; flex: 0 1 600px; margin: 0 30px; }
+        .search-box input { flex: 1; padding: 12px 20px; border: none; border-radius: 8px 0 0 8px; background-color: rgba(255, 255, 255, 0.1); color: var(--light); font-size: 0.95rem; }
+        .search-box button { background-color: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 0 8px 8px 0; cursor: pointer; transition: background-color 0.3s; }
+        .nav-icons { display: flex; gap: 20px; }
+        .nav-icons a { color: var(--light); font-size: 1.2rem; position: relative; text-decoration: none; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background-color: var(--danger); color: white; font-size: 0.7rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        
+        .breadcrumb { padding: 20px 0; }
+        .breadcrumb button { padding: 8px 16px; background-color: #3498db; border: none; color: #fff; border-radius: 5px; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: 0.3s; }
+        .breadcrumb button:hover { background-color: #2980b9; }
+
+        .product-detail-container { display: block; }
+        .product-detail { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin: 20px 0 60px; }
+        
+        /* --- GALLERY STYLES --- */
+        .product-gallery { position: relative; }
+        .main-image-wrapper { position: relative; width: 100%; height: 400px; background: linear-gradient(135deg, #2d3748 0%, #1f2937 100%); border-radius: 12px; margin-bottom: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .main-image { max-width: 100%; max-height: 100%; object-fit: contain; transition: opacity 0.3s ease; }
+        
+        .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; z-index: 10; }
+        .slider-btn:hover { background: var(--primary); }
+        .slider-btn.prev { left: 10px; }
+        .slider-btn.next { right: 10px; }
+
+        .thumbnail-container { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; }
+        .thumbnail { width: 70px; height: 70px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.6; border: 2px solid transparent; transition: 0.3s; background: #fff; }
+        .thumbnail:hover, .thumbnail.active { opacity: 1; border-color: var(--primary); transform: scale(1.05); }
+
+        /* INFO STYLES */
+        .title-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 15px; margin-bottom: 10px; }
+        .product-info h1 { font-size: 2rem; line-height: 1.2; margin: 0; }
+        
+        /* Tombol Wishlist */
+        .btn-wishlist { background: transparent; border: 1px solid var(--gray); color: var(--danger); width: 45px; height: 45px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; transition: 0.3s; flex-shrink: 0; }
+        .btn-wishlist:hover { background: rgba(239, 68, 68, 0.1); border-color: var(--danger); transform: scale(1.1); }
+
+        .product-meta { display: flex; align-items: center; gap: 20px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: var(--gray); }
+        
+        .price-section { background-color: var(--dark); padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .current-price { font-size: 2.2rem; font-weight: 800; color: var(--light); }
+        .original-price { color: var(--gray); text-decoration: line-through; font-size: 1.2rem; margin-left: 10px; }
+        .discount-badge { background-color: var(--danger); color: white; padding: 5px 10px; border-radius: 4px; font-size: 0.9rem; font-weight: 700; margin-left: 15px; }
+        
+        /* --- GARANSI BOX (BARU DITAMBAHKAN) --- */
+        .warranty-box {
+            display: flex; align-items: flex-start; gap: 15px;
+            background: rgba(16, 185, 129, 0.1); border: 1px solid var(--success);
+            padding: 15px; border-radius: 8px; margin-bottom: 25px;
+        }
+        .warranty-icon { font-size: 1.5rem; color: var(--success); margin-top: 2px; }
+        .warranty-text h4 { font-size: 1rem; font-weight: 700; color: var(--success); margin-bottom: 2px; }
+        .warranty-text p { font-size: 0.9rem; color: var(--light); margin: 0; line-height: 1.4; }
+
+        /* Variant & Buttons */
+        .variant-section { margin-bottom: 25px; }
+        .variant-title { font-weight: 600; margin-bottom: 10px; color: var(--light); }
+        .variant-options { display: flex; flex-wrap: wrap; gap: 10px; }
+        .variant-option { padding: 10px 20px; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 8px; cursor: pointer; transition: all 0.3s; color: var(--gray); }
+        .variant-option:hover { border-color: var(--primary); color: var(--light); }
+        .variant-option.selected { background-color: var(--primary); border-color: var(--primary); color: white; font-weight: 600; }
+        
+        .action-buttons { display: flex; gap: 15px; margin-top: 40px; }
+        .btn-cart { flex: 2; padding: 15px; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+        .btn-cart:hover { background-color: var(--primary-dark); }
+        .btn-buy { flex: 1; padding: 15px; background-color: var(--success); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: 0.3s; }
+        
+        .specs-box { margin-top: 30px; background: rgba(255,255,255,0.03); border-radius: 12px; padding: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .specs-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 15px; color: var(--light); border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; }
+        .specs-list { list-style: none; padding: 0; }
+        .specs-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+        .specs-list li:last-child { border-bottom: none; }
+        .specs-label { color: var(--gray); font-weight: 500; }
+        .specs-value { color: var(--light); font-weight: 600; text-align: right; }
+
+        .footer { background-color: #0f172a; padding: 50px 0 20px; margin-top: 60px; }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--gray); font-size: 0.9rem; }
+        
+        @media (max-width: 992px) { .product-detail { grid-template-columns: 1fr; gap: 30px; } }
+        @media (max-width: 768px) { .navbar { flex-wrap: wrap; } .search-box { order: 3; flex: 1 1 100%; margin: 15px 0 0; } .action-buttons { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">TECHNO<span>STORE</span></a>
+                <div class="search-box">
+                    <input type="text" placeholder="Cari produk...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+                <div class="nav-icons">
+                    <a href="login.html"><i class="fas fa-user"></i></a>
+                    <a href="wishlist.html"><i class="fas fa-heart"></i></a>
+                    <a href="cart.html" class="cart-icon"><i class="fas fa-shopping-cart"></i><span class="cart-count">0</span></a>
+                    
+                    <!-- INI YANG SAYA TAMBAHKAN: ICON USER KHUSUS -->
+                    <!-- Supaya nanti script bisa mengubahnya -->
+                    <a href="profile.html" id="header-user-name" style="display: none; font-weight: bold; color: var(--primary); margin-left: 10px;">
+                        Halo, User
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+    </header>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <button onclick="window.location.href='index.html'"><i class="fas fa-arrow-left"></i> Back</button>
+        </div>
+
+        <div class="product-detail-container" id="product-template">
+            <div class="product-detail">
+                
+                <!-- GALLERY DENGAN SLIDER -->
+                <div class="product-gallery">
+                    <div class="main-image-wrapper">
+                        <button class="slider-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+                        <img src="" alt="Product Image" class="main-image" id="detail-img">
+                        <button class="slider-btn next" onclick="changeSlide(1)">&#10095;</button>
+                    </div>
+                    <div class="thumbnail-container" id="thumbnail-wrapper"></div>
+                </div>
+
+                <!-- INFO PRODUK -->
+                <div class="product-info">
+                    
+                    <div class="title-row">
+                        <h1 id="detail-title">Loading Product...</h1>
+                        <button class="btn-wishlist" id="btn-wishlist" title="Simpan ke Wishlist">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="product-meta">
+                        <div class="product-rating"><i class="fas fa-star text-warning"></i> <span id="detail-rating">4.8</span>/5.0</div>
+                        <div class="product-sold" style="margin-left: 15px;">Terjual <span id="detail-sold">100+</span></div>
+                    </div>
+
+                    <div class="price-section">
+                        <div style="display: flex; align-items: center;">
+                            <span class="current-price" id="detail-price">Rp 0</span>
+                            <span class="original-price" id="detail-original"></span>
+                            <span class="discount-badge" id="detail-discount" style="display: none;"></span>
+                        </div>
+                    </div>
+
+                    <!-- KOTAK GARANSI (TAMPIL DI SINI) -->
+                    <div class="warranty-box" id="warranty-section">
+                        <div class="warranty-icon"><i class="fas fa-shield-alt"></i></div>
+                        <div class="warranty-text">
+                            <h4 id="warranty-title">Garansi Resmi</h4>
+                            <p id="warranty-desc">Memuat info garansi...</p>
+                        </div>
+                    </div>
+                    
+                    <!-- VARIAN KAPASITAS -->
+                    <div class="variant-section">
+                        <div class="variant-title">Pilih Spesifikasi:</div>
+                        <div class="variant-options">
+                            <div class="variant-option selected" data-extra="0">Standard / 256GB</div>
+                            <div class="variant-option" data-extra="4000000">Medium / 512GB (+ Rp 4jt)</div>
+                            <div class="variant-option" data-extra="8000000">Max / 1TB (+ Rp 8jt)</div>
+                        </div>
+                    </div>
+
+                    <!-- VARIAN WARNA -->
+                    <div class="variant-section">
+                        <div class="variant-title">Pilih Warna:</div>
+                        <div class="variant-options" id="color-options">
+                            <div class="variant-option selected" data-img-index="0">Varian 1</div>
+                            <div class="variant-option" data-img-index="1">Varian 2</div>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn-cart" id="btn-add-cart"><i class="fas fa-cart-plus"></i> Tambah ke Keranjang</button>
+                        <button class="btn-buy" id="btn-buy-now"><i class="fas fa-bolt"></i> Beli Sekarang</button>
+                    </div>
+                    
+                    <div class="specs-box">
+                        <h3 class="specs-title"><i class="fas fa-list-ul text-primary"></i> Spesifikasi Utama</h3>
+                        <ul class="specs-list" id="detail-specs"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">&copy; 2025 Techno Store. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. DATABASE PRODUK (LENGKAP DENGAN GARANSI & GAMBAR)
+        const productsDB = {
+            'asus zenfone': { 
+                name: 'Asus Zenfone 11 Ultra', price: 10290000, original: 'Rp 11.599.000', discount: '11%', 
+                images: ['gambar/zfnblck.jpg', 'gambar/zfnblue.jpg'],
+                specs: { "Processor": "Snapdragon 8 Gen 3", "RAM": "12GB", "Layar": "6.78 inch AMOLED" },
+                warranty: { type: "Garansi Resmi Asus Indonesia", duration: "2 Tahun (1 Tahun + 1 Tahun VIP)" }
+            },
+            'lenovo idpead': { 
+                name: 'Lenovo Ideapad Slim 5 Pro', price: 14499000, original: 'Rp 16.999.000', discount: '15%', 
+                images: ['gambar/lenovoidpead.jpg', 'gambar/idpead.jpg'],
+                specs: { "Processor": "AMD Ryzen 7", "RAM": "16GB", "Layar": "14 inch 2.8K" },
+                warranty: { type: "Garansi Resmi Lenovo Indonesia", duration: "2 Tahun Premium Care + ADP" }
+            },
+            'iphone16': { 
+                name: 'iPhone 16', price: 17499000, original: 'Rp 18.999.000', discount: '8%', 
+                images: ['gambar/16pink.jpg', 'gambar/16blue.jpg'],
+                specs: { "Chipset": "A18 Bionic", "RAM": "8GB", "Layar": "6.1 inch Super Retina XDR" },
+                warranty: { type: "Garansi Resmi iBox / Digimap", duration: "1 Tahun Apple Indonesia" }
+            },
+            'samsung s25': { 
+                name: 'Samsung Galaxy S25', price: 9299000, original: 'Rp 10.050.000', discount: '7%', 
+                images: ['gambar/samsungs25.jpg', 'gambar/s25white.jpg'],
+                specs: { "Chipset": "Exynos 2400", "RAM": "8GB", "Layar": "6.2 inch Dynamic AMOLED" },
+                warranty: { type: "Garansi SEIN (Samsung Indonesia)", duration: "1 Tahun Sparepart & Service" }
+            },
+            'asus zenbook': { 
+                name: 'Asus Zenbook 14 OLED', price: 14999000, original: 'Rp 15.499.000', discount: '8%', 
+                images: ['gambar/asuszen.jpg', 'gambar/zenwhite.jpg'],
+                specs: { "Processor": "Intel Core Ultra 7", "RAM": "16GB", "Layar": "14 inch 3K OLED" },
+                warranty: { type: "Garansi Resmi Asus Indonesia", duration: "2 Tahun Global Warranty" }
+            },
+            'macbook': { 
+                name: '14-inch MacBook Pro M4 Pro', price: 33499000, 
+                images: ['gambar/macbook.jpg', 'gambar/macprk.jpg'],
+                specs: { "Chip": "Apple M4 Pro", "RAM": "18GB", "Storage": "512GB SSD" },
+                warranty: { type: "Garansi Resmi Apple Indonesia", duration: "1 Tahun (Bisa klaim di iBox/QCD)" }
+            },
+            'lenovoloq': { 
+                name: 'Lenovo LOQ i7 13th RTX 3050', price: 16499000, 
+                images: ['gambar/laptop.jpg', 'gambar/loq.jpg'],
+                specs: { "Processor": "Intel Core i7-13620H", "GPU": "RTX 3050", "RAM": "16GB" },
+                warranty: { type: "Garansi Resmi Lenovo Indonesia", duration: "2 Tahun Premium Care + ADP" }
+            },
+            'asus': { 
+                name: 'Asus ROG Zephyrus G16', price: 35999000, 
+                images: ['gambar/rog1.jpg','gambar/rog2.jpg'],
+                specs: { "Processor": "Intel Core Ultra 9", "GPU": "RTX 4070", "Layar": "16 inch OLED" },
+                warranty: { type: "Garansi Resmi Asus ROG", duration: "2 Tahun VIP Perfect Warranty" }
+            },
+            'lenovolegion': { 
+                name: 'Lenovo Legion 5i 15IRX10', price: 69999000, 
+                images: ['gambar/legion5.jpg', 'gambar/legion.jpg'],
+                specs: { "Processor": "Intel Core i9-14900HX", "GPU": "RTX 4090", "RAM": "64GB" },
+                warranty: { type: "Garansi Resmi Lenovo Legion", duration: "3 Tahun Legion Ultimate Support" }
+            },
+            'huawei matebook': { 
+                name: 'Huawei Matebook Fold Ultimate', price: 53999000, 
+                images: ['gambar/hblck.jpg', 'gambar/hblue.jpg'],
+                specs: { "Layar": "12.6 inch OLED Foldable", "Processor": "Intel Core i7", "RAM": "16GB" },
+                warranty: { type: "Garansi Resmi Huawei Indonesia", duration: "1 Tahun" }
+            },
+            'ipad pro 4': { 
+                name: 'iPad Pro 4 13 inch', price: 24999000, 
+                images: ['gambar/ipad.jpg', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=80'],
+                specs: { "Chip": "Apple M4", "Layar": "13 inch Ultra Retina XDR", "Storage": "256GB" },
+                warranty: { type: "Garansi Resmi Apple Indonesia", duration: "1 Tahun International" }
+            },
+            'samsung': { 
+                name: 'Samsung Z Fold 7', price: 28999000, 
+                images: ['gambar/Samsung-ZFold.jpg', 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=80'],
+                specs: { "Layar Utama": "7.6 inch Dynamic AMOLED", "Chipset": "Snapdragon 8 Gen 4", "RAM": "12GB" },
+                warranty: { type: "Garansi SEIN + Samsung Care+", duration: "1 Tahun + 1 Tahun Layar Pecah" }
+            },
+            'matepad': { 
+                name: 'Huawei MatePad Pro 12.2', price: 12599000, 
+                images: ['gambar/matepad.jpg', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=80'],
+                specs: { "Layar": "12.2 inch OLED", "Chipset": "Kirin 9000S", "Baterai": "10100 mAh" },
+                warranty: { type: "Garansi Resmi Huawei Indonesia", duration: "1 Tahun" }
+            },
+            'huawei': { 
+                name: 'Huawei Mate XT Ultimate', price: 53499000, 
+                images: ['gambar/huawei.jpg', 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=500&q=80'],
+                specs: { "Desain": "Tri-Fold", "Layar Terbuka": "10.2 inch OLED", "Chipset": "Kirin 9010" },
+                warranty: { type: "Garansi International", duration: "1 Tahun (Bantu Klaim)" }
+            },
+            'samsung tab': { 
+                name: 'Samsung Galaxy Tab S10 Ultra', price: 20999000, 
+                images: ['gambar/samsungtab.jpg', 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=500&q=80'],
+                specs: { "Layar": "14.6 inch Dynamic AMOLED", "Chipset": "Snapdragon 8 Gen 3", "RAM": "12GB" },
+                warranty: { type: "Garansi SEIN (Samsung Indonesia)", duration: "1 Tahun" }
+            }
+        };
+
+        // --- VARIABEL GLOBAL UNTUK SLIDER ---
+        let currentImgIndex = 0;
+        let currentProductImages = [];
+
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        };
+
+        // 2. FUNGSI CEK STATUS LOGIN (Untuk Header)
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const username = localStorage.getItem('username');
+            
+            // Elemen Header (Pastikan ID ini ada di Header baru Anda)
+            const authButtons = document.getElementById('auth-buttons');
+            const userIcon = document.getElementById('user-icon');
+            const headerUserName = document.getElementById('header-user-name');
+            const loginLink = document.querySelector('a[href="login.html"]');
+
+            if (isLoggedIn === 'true') {
+                // Sembunyikan tombol login/daftar
+                if(authButtons) authButtons.style.display = 'none';
+                if(loginLink) loginLink.style.display = 'none';
+                
+                // Tampilkan user icon
+                if(userIcon) userIcon.style.display = 'block';
+                
+                // Tampilkan nama "Halo, User" (jika ada elemennya)
+                if(headerUserName && username) {
+                    headerUserName.style.display = 'inline-block';
+                    headerUserName.textContent = 'Halo, ' + username;
+                }
+            } else {
+                // Tampilkan tombol login biasa
+                if(authButtons) authButtons.style.display = 'flex';
+                if(userIcon) userIcon.style.display = 'none';
+                if(headerUserName) headerUserName.style.display = 'none';
+            }
+        }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('technoCart')) || [];
+            let totalItems = 0;
+            cart.forEach(item => { totalItems += item.qty; });
+            document.querySelector('.cart-count').textContent = totalItems;
+        }
+
+        // --- FUNGSI UTAMA: TAMBAH KERANJANG / BELI SEKARANG ---
+        function addToCart(productId, isBuyNow = false) {
+            // A. Cek Login Dulu
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                alert('Silakan Masuk atau Daftar terlebih dahulu untuk berbelanja.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const product = productsDB[productId];
+            if (!product) { alert("Produk tidak ditemukan!"); return; }
+
+            // B. Siapkan Gambar (Karena ada yg array 'images' dan ada yg string 'img')
+            // Kita ambil gambar pertama dari array 'images'
+            let productImage = 'https://via.placeholder.com/150';
+            if (product.images && product.images.length > 0) {
+                productImage = product.images[0];
+            } else if (product.img) {
+                productImage = product.img;
+            }
+
+            // C. Masukkan ke Array Keranjang
+            let cart = JSON.parse(localStorage.getItem('technoCart')) || [];
+            const existingItem = cart.find(item => item.id === productId);
+            
+            const currentPriceText = document.getElementById('detail-price').textContent;
+            const currentPrice = parseInt(currentPriceText.replace(/[^0-9]/g, ''));
+
+            if (existingItem) {
+                existingItem.qty += 1;
+                existingItem.price = currentPrice; 
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: currentPrice, 
+                    img: productImage, 
+                    variant: 'Default',
+                    qty: 1
+                });
+            }
+            
+            // D. Simpan ke LocalStorage
+            localStorage.setItem('technoCart', JSON.stringify(cart));
+            updateCartBadge(); 
+
+            // E. LOGIKA REDIRECT (PENTING!)
+            if (isBuyNow === true) {
+                // Jika tombol Beli Sekarang -> Langsung Pindah
+                window.location.href = 'checkout.html';
+            } else {
+                // Jika tombol Keranjang -> Muncul Notif
+                alert(`Sukses! ${product.name} masuk keranjang.`);
+            }
+        }
+
+        function buyNow(productId) {
+            // Panggil fungsi addToCart dengan flag true agar redirect
+            addToCart(productId, true); 
+        }
+
+        // --- FUNGSI SLIDER & GALLERY ---
+        function updateGalleryImage() {
+            const mainImg = document.getElementById('detail-img');
+            mainImg.style.opacity = 0; 
+            setTimeout(() => {
+                mainImg.src = currentProductImages[currentImgIndex];
+                mainImg.style.opacity = 1;
+            }, 200);
+
+            document.querySelectorAll('.thumbnail').forEach((thumb, idx) => {
+                if (idx === currentImgIndex) thumb.classList.add('active');
+                else thumb.classList.remove('active');
+            });
+        }
+
+        function changeSlide(direction) {
+            currentImgIndex += direction;
+            if (currentImgIndex >= currentProductImages.length) currentImgIndex = 0;
+            if (currentImgIndex < 0) currentImgIndex = currentProductImages.length - 1;
+            updateGalleryImage();
+        }
+
+        function setSlide(index) {
+            currentImgIndex = index;
+            updateGalleryImage();
+        }
+
+        function showProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('product');
+            const productData = productsDB[productId];
+            
+            if (!productData) {
+                document.getElementById('detail-title').textContent = "Produk Tidak Ditemukan";
+                return;
+            }
+
+            // Set Info Dasar
+            document.getElementById('pageTitle').textContent = `${productData.name} - Techno Store`;
+            document.getElementById('detail-title').textContent = productData.name;
+            document.getElementById('detail-price').textContent = formatRupiah(productData.price);
+
+            // Set Gallery
+            currentProductImages = productData.images || [productData.img]; 
+            currentImgIndex = 0;
+            
+            const thumbContainer = document.getElementById('thumbnail-wrapper');
+            thumbContainer.innerHTML = '';
+            currentProductImages.forEach((imgSrc, index) => {
+                const thumb = document.createElement('img');
+                thumb.src = imgSrc;
+                thumb.className = `thumbnail ${index === 0 ? 'active' : ''}`;
+                thumb.onclick = () => setSlide(index);
+                thumbContainer.appendChild(thumb);
+            });
+            
+            updateGalleryImage();
+
+            // Set Harga Coret
+            if (productData.original) {
+                document.getElementById('detail-original').textContent = productData.original;
+                document.getElementById('detail-discount').textContent = productData.discount;
+                document.getElementById('detail-discount').style.display = 'inline-block';
+            } else {
+                document.getElementById('detail-original').textContent = '';
+                document.getElementById('detail-discount').style.display = 'none';
+            }
+
+            // Set Garansi (NEW)
+            if (productData.warranty) {
+                document.getElementById('warranty-title').textContent = productData.warranty.type;
+                document.getElementById('warranty-desc').textContent = productData.warranty.duration;
+            } else {
+                document.getElementById('warranty-title').textContent = "Garansi Toko";
+                document.getElementById('warranty-desc').textContent = "7 Hari Tukar Baru";
+            }
+
+            // Set Specs
+            const specsContainer = document.getElementById('detail-specs');
+            specsContainer.innerHTML = ''; 
+            if (productData.specs) {
+                for (const [key, value] of Object.entries(productData.specs)) {
+                    const li = document.createElement('li');
+                    li.innerHTML = `<span class="specs-label">${key}</span> <span class="specs-value">${value}</span>`;
+                    specsContainer.appendChild(li);
+                }
+            } else {
+                specsContainer.innerHTML = '<li>Spesifikasi detail belum tersedia.</li>';
+            }
+
+            // Update Tombol dengan Clone (PENTING AGAR TIDAK DOUBLE CLICK)
+            const btnCart = document.getElementById('btn-add-cart');
+            const btnBuy = document.getElementById('btn-buy-now');
+            const btnWishlist = document.getElementById('btn-wishlist');
+            
+            const newBtnCart = btnCart.cloneNode(true);
+            const newBtnBuy = btnBuy.cloneNode(true);
+            const newBtnWishlist = btnWishlist.cloneNode(true);
+            
+            btnCart.parentNode.replaceChild(newBtnCart, btnCart);
+            btnBuy.parentNode.replaceChild(newBtnBuy, btnBuy);
+            btnWishlist.parentNode.replaceChild(newBtnWishlist, btnWishlist);
+            
+            // Pasang Event Listener Baru
+            newBtnCart.addEventListener('click', function() { addToCart(productId, false); });
+            newBtnBuy.addEventListener('click', function() { buyNow(productId); }); // Ini akan memicu redirect
+            newBtnWishlist.addEventListener('click', function() { addToWishlist(productId); });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Setup Pilihan Varian (Warna/Storage)
+        function setupVariants() {
+            const variantOptions = document.querySelectorAll('.variant-option[data-extra]');
+            variantOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const container = this.closest('.variant-options');
+                    container.querySelectorAll('.variant-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+
+                    const urlParams = new URLSearchParams(window.location.search);
+                    const productId = urlParams.get('product');
+                    const productData = productsDB[productId];
+
+                    if (productData) {
+                        let basePrice = productData.price;
+                        let totalExtra = 0;
+                        document.querySelectorAll('.variant-option.selected[data-extra]').forEach(sel => {
+                            totalExtra += parseInt(sel.getAttribute('data-extra')) || 0;
+                        });
+                        document.getElementById('detail-price').textContent = formatRupiah(basePrice + totalExtra);
+                    }
+                });
+            });
+
+            const colorOptions = document.querySelectorAll('.variant-option[data-img-index]');
+            colorOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const container = this.closest('.variant-options');
+                    container.querySelectorAll('.variant-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+
+                    const imgIdx = parseInt(this.getAttribute('data-img-index'));
+                    if (!isNaN(imgIdx) && imgIdx < currentProductImages.length) {
+                        setSlide(imgIdx);
+                    }
+                });
+            });
+        }
+
+        // FUNGSI WISHLIST
+        function addToWishlist(productId) {
+            if (localStorage.getItem('isLoggedIn') !== 'true') {
+                alert('Silakan login untuk menyimpan Wishlist.');
+                window.location.href = 'login.html';
+                return;
+            }
+            const product = productsDB[productId];
+            if (!product) return;
+            let wishlist = JSON.parse(localStorage.getItem('technoWishlist')) || [];
+            const exists = wishlist.find(item => item.id === productId);
+            if (exists) {
+                alert('Produk ini sudah ada di Wishlist Anda.');
+            } else {
+                wishlist.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    img: product.images[0]
+                });
+                localStorage.setItem('technoWishlist', JSON.stringify(wishlist));
+                alert('Berhasil ditambahkan ke Wishlist ❤️');
+            }
+        }
+
+        // INISIALISASI HALAMAN
+        document.addEventListener('DOMContentLoaded', function() {
+            showProduct();
+            updateCartBadge();
+            setupVariants();
+            checkLoginStatus(); // Memastikan nama/icon user muncul
+        });
+
+        window.addEventListener('pageshow', updateCartBadge);
+        // Ganti event listener untuk tombol Beli Sekarang dengan ini:
+newBtnBuy.onclick = function() {
+    // 1. Paksa simpan data lewat fungsi yg sudah ada
+    addToCart(productId, false); 
+    
+    // 2. JANGAN TUNGGU APAPUN, langsung pindah halaman
+    // Beri jeda 0.1 detik biar data sempat tersimpan
+    setTimeout(function() {
+        window.location.href = 'checkout.html';
+    }, 100);
+};
+    </script>
+</body>
+</html>

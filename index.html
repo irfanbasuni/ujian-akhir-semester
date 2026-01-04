@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Techno Store - Toko Elektronik Premium</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="Image/jpeg" href="gambar/logoo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset dan Variabel */
+        :root { --primary: #2563eb; --primary-dark: #1d4ed8; --dark: #1f2937; --darker: #111827; --light: #f9fafb; --gray: #6b7280; --success: #10b981; --danger: #ef4444; --warning: #f59e0b; --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--darker); color: var(--light); line-height: 1.6; overflow-x: hidden; }
+        .container { width: 100%; max-width: 1400px; margin: 0 auto; padding: 0 20px; }
+        .header { background-color: rgba(17, 24, 39, 0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+        .navbar { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; }
+        .logo { font-size: 1.8rem; font-weight: 800; text-decoration: none; color: var(--light); white-space: nowrap; }
+        .logo span { color: var(--primary); }
+        .search-box { display: flex; flex: 0 1 600px; margin: 0 30px; }
+        .search-box input { flex: 1; padding: 12px 20px; border: none; border-radius: 8px 0 0 8px; background-color: rgba(255, 255, 255, 0.1); color: var(--light); font-size: 0.95rem; }
+        .search-box button { background-color: var(--primary); color: white; border: none; padding: 0 20px; border-radius: 0 8px 8px 0; cursor: pointer; transition: background-color 0.3s; }
+        .nav-icons { display: flex; gap: 20px; align-items: center; }
+        .nav-icons a { color: var(--light); font-size: 1.2rem; position: relative; text-decoration: none; }
+        .cart-count { position: absolute; top: -8px; right: -8px; background-color: var(--danger); color: white; font-size: 0.7rem; width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .auth-btn { font-size: 0.9rem; font-weight: 600; color: var(--light); text-decoration: none; transition: 0.3s; }
+        .auth-btn:hover { color: var(--primary); }
+        .auth-btn.register { background: var(--primary); padding: 8px 20px; border-radius: 20px; color: white; }
+        
+        .product-card { background-color: var(--dark); border-radius: 12px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid rgba(255, 255, 255, 0.05); flex: 0 0 calc(20% - 20px); min-width: 220px; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+        .product-image-container { position: relative; height: 180px; overflow: hidden; background-color: #2d3748; }
+        .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+        .product-image:hover { transform: scale(1.05); }
+        .product-image-link { display: block; height: 100%; text-decoration: none; }
+        .product-info { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-title-link { text-decoration: none; color: inherit; display: block; }
+        .product-title-link:hover .product-title { color: var(--primary); }
+        .product-title { font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; height: 40px; overflow: hidden; line-height: 1.3; flex-shrink: 0; transition: color 0.3s; }
+        .product-price { font-weight: 800; font-size: 1.1rem; color: var(--light); margin-bottom: 5px; flex-shrink: 0; }
+        .product-price-discount { color: var(--danger); text-decoration: line-through; font-size: 0.85rem; font-weight: 400; margin-left: 5px; }
+        .product-rating { color: var(--warning); font-size: 0.85rem; margin-bottom: 8px; display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+        .product-sold { color: var(--gray); font-size: 0.8rem; }
+        .product-buttons { display: flex; gap: 10px; margin-top: auto; padding-top: 10px; }
+        .btn-add-cart { flex: 1; padding: 10px; background-color: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background-color 0.3s; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.85rem; }
+        .btn-buy-now { flex: 1; padding: 10px; background-color: var(--success); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background-color 0.3s; display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.85rem; }
+        .flash-badge { position: absolute; top: 10px; left: 10px; background-color: var(--danger); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; z-index: 2; }
+        .new-badge { position: absolute; top: 10px; right: 10px; background-color: var(--success); color: white; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; z-index: 2; }
+        
+        .products-container { display: flex; gap: 25px; overflow-x: auto; padding: 20px 5px 30px; scrollbar-width: thin; scrollbar-color: var(--primary) var(--dark); }
+        .products-container::-webkit-scrollbar { height: 8px; }
+        .products-container::-webkit-scrollbar-track { background: var(--dark); border-radius: 4px; }
+        .products-container::-webkit-scrollbar-thumb { background-color: var(--primary); border-radius: 4px; }
+        
+        .section-title { font-size: 1.8rem; margin: 40px 0 20px; display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: var(--primary); }
+        
+        .category-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; margin: 30px 0; }
+        .category-card { background-color: var(--dark); border-radius: 12px; padding: 20px; text-align: center; cursor: pointer; transition: all 0.3s; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; justify-content: center; align-items: center;}
+        .category-card:hover { background-color: rgba(37, 99, 235, 0.1); transform: translateY(-3px); }
+        .category-card i { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+        .category-card p { font-weight: 600; font-size: 1rem; }
+        
+        .flash-sale-banner { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); border-radius: 16px; padding: 25px; margin: 30px 0; display: flex; justify-content: space-between; align-items: center; }
+        .flash-sale-title { font-size: 1.8rem; font-weight: 800; }
+        .flash-countdown { background: rgba(255, 255, 255, 0.2); padding: 15px 25px; border-radius: 10px; font-size: 1.5rem; font-weight: 700; letter-spacing: 2px; }
+        .banner-slider { height: 350px; background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%); border-radius: 16px; margin: 25px 0; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+        .banner-content { text-align: center; padding: 0 20px; z-index: 2; }
+        .banner-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 15px; }
+        .banner-subtitle { font-size: 1.2rem; color: rgba(255, 255, 255, 0.9); margin-bottom: 25px; }
+        .btn-primary { background-color: white; color: var(--primary); padding: 12px 30px; border-radius: 8px; font-weight: 700; text-decoration: none; display: inline-block; transition: transform 0.3s; }
+        .btn-primary:hover { transform: scale(1.05); }
+        .footer { background-color: #0f172a; padding: 50px 0 20px; margin-top: 60px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-section h3 { font-size: 1.1rem; margin-bottom: 20px; color: var(--light); }
+        .footer-links a { display: block; color: var(--gray); text-decoration: none; margin-bottom: 10px; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--primary); }
+        .copyright { text-align: center; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); color: var(--gray); font-size: 0.9rem; }
+        
+        @media (max-width: 1200px) { .product-card { flex: 0 0 calc(25% - 20px); min-width: 200px; } }
+        @media (max-width: 992px) { .product-card { flex: 0 0 calc(33.333% - 20px); min-width: 180px; } .search-box { flex: 0 1 400px; } .category-cards { grid-template-columns: repeat(4, 1fr); } }
+        @media (max-width: 768px) { .navbar { flex-wrap: wrap; } .search-box { order: 3; flex: 1 1 100%; margin: 15px 0 0; } .banner-title { font-size: 1.8rem; } .product-card { flex: 0 0 calc(50% - 15px); min-width: 160px; } .section-title { font-size: 1.5rem; margin: 30px 0 15px; } .products-container { gap: 15px; } .category-cards { grid-template-columns: repeat(3, 1fr); gap: 15px; } .flash-sale-banner { flex-direction: column; gap: 20px; text-align: center; } .product-buttons { flex-direction: column; gap: 8px; } }
+        @media (max-width: 480px) { .product-card { flex: 0 0 calc(100% - 10px); min-width: 100%; } .category-cards { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <!-- Header/Navbar -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">TECHNO<span>STORE</span></a>
+                <!-- BAGIAN YANG DIUBAH: Penambahan ID untuk pencarian -->
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Cari smartphone, laptop, aksesori...">
+                    <button id="searchButton"><i class="fas fa-search"></i></button>
+                </div>
+                <div class="nav-icons">
+                    <a href="cart.html" class="cart-icon" title="Keranjang">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                    <!-- Login/Register -->
+                    <div id="auth-buttons" style="display: flex; gap: 15px; align-items: center;">
+                        <a href="login.html" class="auth-btn">Masuk</a>
+                        <a href="register.html" class="auth-btn register">Daftar</a>
+                    </div>
+                    <!-- User Icon -->
+                    <a href="profile.html" id="user-icon" title="Akun Saya" style="display: none;">
+                        <i class="fas fa-user-circle" style="font-size: 1.8rem;"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content - HOMEPAGE -->
+    <main class="container">
+        <!-- Banner Promo -->
+        <section class="banner-slider">
+            <div class="banner-content">
+                <h1 class="banner-title">TECHNO FEST 2025</h1>
+                <p class="banner-subtitle">Diskon hingga 15% + Cashback Rp 250.000</p>
+            </div>
+        </section>
+        
+        <!-- Kategori Produk -->
+        <section>
+            <div class="category-cards">
+                <div class="category-card" onclick="showCategory('apple')"><i class="fab fa-apple"></i><p>Apple</p></div> 
+                <div class="category-card" onclick="showCategory('samsung')"><i class="fab fa-android"></i><p>Samsung</p></div>              
+                <div class="category-card" onclick="showCategory('lenovo')"><i class="fas fa-laptop"></i><p>Lenovo</p></div>
+                <div class="category-card" onclick="showCategory('asus')"><i class="fas fa-microchip"></i><p>Asus</p></div>
+                <div class="category-card" onclick="showCategory('huawei')"><i class="fas fa-mobile"></i><p>Huawei</p></div>
+            </div>
+            <!-- Tombol Reset Filter -->
+            <div style="text-align: center; margin-top: 10px;">
+                
+            </div>
+        </section>
+        
+        <!-- Flash Sale Section -->
+        <section>
+            <div class="flash-sale-banner">
+                <div>
+                    <h2 class="flash-sale-title">🔥 FLASH SALE</h2>
+                    <p style="opacity: 0.9; margin-top: 5px;">Harga spesial terbatas, buruan sebelum kehabisan!</p>
+                </div>
+                <div class="flash-countdown" id="countdown">02:15:33</div>
+            </div>
+            
+            <div class="products-container">
+                <!-- Flash Sale Product 1 -->
+                <div class="product-card" data-brand="asus">
+                    <div class="product-image-container">
+                        <div class="flash-badge">11%</div>
+                        <div class="new-badge">BARU</div>
+                        <a href="product-detail.html?product=asus zenfone" class="product-image-link">
+                            <img src="gambar/zfn.jpg" alt="Asus Zenfone 11 Ultra" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=asus zenfone" class="product-title-link">
+                            <h3 class="product-title">Asus Zenfone 11 Ultra</h3>
+                        </a>
+                        <div class="product-price">Rp 10.290.000 <span class="product-price-discount">Rp 11.599.000</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.7 | <span class="product-sold">Terjual 1.540</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('asus zenfone')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('asus zenfone')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flash Sale Product 2 -->
+                <div class="product-card" data-brand="lenovo">
+                    <div class="product-image-container">
+                        <div class="flash-badge">15%</div>
+                        <a href="product-detail.html?product=lenovo idpead" class="product-image-link">
+                            <img src="gambar/iedpad.jpg" alt="Lenovo Idpead Slim 5 Pro" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=lenovo idpead" class="product-title-link">
+                            <h3 class="product-title">Lenovo Idpead Slim 5 Pro</h3>
+                        </a>
+                        <div class="product-price">Rp 14.499.000 <span class="product-price-discount">Rp 16.999.000</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.7 | <span class="product-sold">Terjual 1.2rb</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('lenovo idpead')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('lenovo idpead')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flash Sale Product 3 -->
+                <div class="product-card" data-brand="apple">
+                    <div class="product-image-container">
+                        <div class="flash-badge">8%</div>
+                        <a href="product-detail.html?product=iphone16" class="product-image-link">
+                            <img src="gambar/iphone16.jpg" alt="iPhone 16" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=iphone16" class="product-title-link">
+                            <h3 class="product-title">iPhone 16</h3>
+                        </a>
+                        <div class="product-price">Rp 17.499.000 <span class="product-price-discount">Rp 18.999.000</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.7 | <span class="product-sold">Terjual 1.2rb</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('iphone16')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('iphone16')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flash Sale Product 4 -->
+                <div class="product-card" data-brand="samsung">
+                    <div class="product-image-container">
+                        <div class="flash-badge">7%</div>
+                        <a href="product-detail.html?product=samsung s25" class="product-image-link">
+                            <img src="gambar/samsungs25.jpg" alt="Samsung Galaxy S25" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=samsung s25" class="product-title-link">
+                            <h3 class="product-title">Samsung Galaxy S25</h3>
+                        </a>
+                        <div class="product-price">Rp 9.299.000 <span class="product-price-discount">Rp 10.050.000</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.5 | <span class="product-sold">Terjual 750</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('samsung s25')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('samsung s25')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Flash Sale Product 5 -->
+                <div class="product-card" data-brand="asus">
+                    <div class="product-image-container">
+                        <div class="flash-badge">8%</div>
+                        <a href="product-detail.html?product=asus zenbook" class="product-image-link">
+                            <img src="gambar/asuszen.jpg" alt="Asus Zenbook" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=asus zenbook" class="product-title-link">
+                            <h3 class="product-title">Asus Zenbook 14 Oled UX3402VA</h3>
+                        </a>
+                        <div class="product-price">Rp 14.999.000 <span class="product-price-discount">Rp 15.499.000</span></div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.8 | <span class="product-sold">Terjual 2.5rb</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('asus zenbook')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('asus zenbook')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAPTOP SECTION -->
+        <section>
+            <div class="products-container">
+                <!-- Laptop 1 -->
+                <div class="product-card" data-brand="apple">
+                    <div class="product-image-container">
+                        <div class="new-badge">BARU</div>
+                        <a href="product-detail.html?product=macbook" class="product-image-link">
+                            <img src="gambar/macbook.jpg" alt="MacBook Pro M3" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=macbook" class="product-title-link">
+                            <h3 class="product-title">14-inch MacBook Pro M4 Pro</h3>
+                        </a>
+                        <div class="product-price">Rp 33.499.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.7 | <span class="product-sold">Terjual 540</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('macbook')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('macbook')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Laptop 2 -->
+                <div class="product-card" data-brand="lenovo">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=lenovoloq" class="product-image-link">
+                            <img src="gambar/laptop.jpg" alt="lenovoloq" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=lenovoloq" class="product-title-link">
+                            <h3 class="product-title">Lenovo LOQ i7 13th RTX 3050 </h3>
+                        </a>
+                        <div class="product-price">Rp 16.499.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.9 | <span class="product-sold">Terjual 1.320</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('lenovoloq')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('lenovoloq')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Laptop 3 -->
+                <div class="product-card" data-brand="asus">
+                    <div class="product-image-container">
+                        <div class="new-badge">BARU</div>
+                        <a href="product-detail.html?product=asus" class="product-image-link">
+                            <img src="gambar/rog.jpg" alt="Asus ROG Zephyrus" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=asus" class="product-title-link">
+                            <h3 class="product-title">Asus ROG Zephyrus G16 RTX 4060 i9 32GB</h3>
+                        </a>
+                        <div class="product-price">Rp 35.999.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 5.0 | <span class="product-sold">Terjual 210</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('asus')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('asus')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Laptop 4 -->
+                <div class="product-card" data-brand="lenovo">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=lenovolegion" class="product-image-link">
+                            <img src="gambar/legion5.jpg" alt="Lenovo Legion" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=lenovolegion" class="product-title-link">
+                            <h3 class="product-title">Legion Legion 5i 15IRX10 I7-13650HX</h3>
+                        </a>
+                        <div class="product-price">Rp 19.999.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.6 | <span class="product-sold">Terjual 450</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('lenovolegion')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('lenovolegion')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Laptop 5 -->
+                <div class="product-card" data-brand="huawei">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=huawei matebook" class="product-image-link">
+                            <img src="gambar/matebook.jpg" alt="HP Spectre x360" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=huawei matebook" class="product-title-link">
+                            <h3 class="product-title"> Huawei Matebook Fold Ultimate</h3>
+                        </a>
+                        <div class="product-price">Rp 53.999.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.8 | <span class="product-sold">Terjual 380</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('huawei matebook')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('huawei matebook')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SMARTPHONE SECTION -->
+        <section>
+            <div class="products-container">
+                <!-- Smartphone 1 -->
+                <div class="product-card" data-brand="apple">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=ipad pro 4" class="product-image-link">
+                            <img src="gambar/ipad.jpg" alt="Ipad 4 Pro" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=ipad pro 4" class="product-title-link">
+                            <h3 class="product-title"> Ipad Pro 4 13 inch</h3>
+                        </a>
+                        <div class="product-price">Rp 24.999.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.8 | <span class="product-sold">Terjual 1.2rb</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('ipad pro 4')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('ipad pro 4')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smartphone 2 -->
+                <div class="product-card" data-brand="samsung">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=samsung" class="product-image-link">
+                            <img src="gambar/Samsung-ZFold.jpg" alt="Samsung S24 Ultra" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=samsung" class="product-title-link">
+                            <h3 class="product-title">Samsung Z Fold 7</h3>
+                        </a>
+                        <div class="product-price">Rp 28.999.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.8 | <span class="product-sold">Terjual 890</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('samsung')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('samsung')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smartphone 3 -->
+               <div class="product-card" data-brand="huawei">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=matepad" class="product-image-link">
+                            <img src="gambar/matepad.jpg" alt="matepad" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=matepad" class="product-title-link">
+                            <h3 class="product-title">Huawei MatePad Pro 12.2 inch  </h3>
+                        </a>
+                        <div class="product-price">Rp 12.599.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.9 | <span class="product-sold">Terjual 1.420</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('matepad')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('matepad')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smartphone 4 -->
+                <div class="product-card" data-brand="huawei">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=huawei" class="product-image-link">
+                            <img src="gambar/huawei.jpg" alt="Huawei Mate XT" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=huawei" class="product-title-link">
+                            <h3 class="product-title">Huawei Mate XT | Ultimate Design</h3>
+                        </a>
+                        <div class="product-price">Rp 53.499.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.5 | <span class="product-sold">Terjual 90</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('huawei')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('huawei')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Smartphone 5 -->
+                <div class="product-card" data-brand="samsung">
+                    <div class="product-image-container">
+                        <a href="product-detail.html?product=samsung tab" class="product-image-link">
+                            <img src="gambar/samsungtab.jpg" alt="Samsung Galaxy Tab S10 Ultra" class="product-image">
+                        </a>
+                    </div>
+                    <div class="product-info">
+                        <a href="product-detail.html?product=samsung tab" class="product-title-link">
+                            <h3 class="product-title">Samsung Galaxy Tab S10 Ultra  </h3>
+                        </a>
+                        <div class="product-price">Rp 20.999.000</div>
+                        <div class="product-rating"><i class="fas fa-star"></i> 4.8 | <span class="product-sold">Terjual 510</span></div>
+                        <div class="product-buttons">
+                            <button class="btn-add-cart" onclick="addToCart('samsung tab')"><i class="fas fa-cart-plus"></i> Keranjang</button>
+                            <button class="btn-buy-now" onclick="buyNow('samsung tab')"><i class="fas fa-bolt"></i> Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>TECHNO STORE</h3>
+                    <p style="color: var(--gray); margin-top: 10px;">Toko elektronik premium dengan garansi resmi dan harga terbaik di Indonesia sejak 2020.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>KATEGORI</h3>
+                    <div class="footer-links">
+                        <a href="#laptops">Laptop</a>
+                        <a href="#smartphones">Smartphone</a>
+                        <a href="tablet">Tablet</a>
+                        
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>BANTUAN</h3>
+                    <div class="footer-links">
+                        <a href="about.html">Tentang Kami</a>
+                        <a href="contact.html">Kontak & Lokasi</a>
+                        <a href="warranty.html">Garansi Produk</a>
+                        <a href="faq.html">FAQ & Bantuan</a>
+                        <a href="terms.html">Syarat & Ketentuan</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>HUBUNGI KAMI</h3>
+                    <div style="color: var(--gray);">
+                        <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                        <p><i class="fas fa-envelope"></i> cs@technostore.id</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Jakarta, Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Techno Store. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. DATA PRODUK (Sesuai dengan ID di HTML)
+        const productsDB = {
+            // Flash Sale
+            'asus zenfone': { name: 'Asus Zenfone 11 Ultra', price: 10290000, img: 'gambar/zenfoneultra.jpg' },
+            'lenovo idpead': { name: 'Lenovo Ideapad Slim 5 Pro', price: 14499000, img: 'gambar/lenovoidpead.jpg' },
+            'iphone16': { name: 'iPhone 16', price: 17499000, img: 'gambar/iphone16.jpg' },
+            'samsung s25': { name: 'Samsung Galaxy S25', price: 9299000, img: 'gambar/samsungs25.jpg' },
+            'asus zenbook': { name: 'Asus Zenbook 14 OLED', price: 14999000, img: 'gambar/asuszen.jpg' },
+            
+            // Laptop
+            'macbook': { name: '14-inch MacBook Pro M4 Pro', price: 33499000, img: 'gambar/macbook.jpg' },
+            'lenovoloq': { name: 'Lenovo LOQ i7 13th RTX 3050', price: 16499000, img: 'gambar/laptop.jpg' },
+            'asus': { name: 'Asus ROG Zephyrus G16', price: 35999000, img: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80' },
+            'lenovolegion': { name: 'Lenovo Legion 5i 15IRX10', price: 69999000, img: 'gambar/legion5.jpg' },
+            'huawei matebook': { name: 'Huawei Matebook Fold Ultimate', price: 53999000, img: 'gambar/matebook.jpg' },
+            
+            // Gadget
+            'ipad pro 4': { name: 'iPad Pro 4 13 inch', price: 24999000, img: 'gambar/ipad.jpg' },
+            'samsung': { name: 'Samsung Z Fold 7', price: 28999000, img: 'gambar/Samsung-ZFold.jpg' },
+            'matepad': { name: 'Huawei MatePad Pro 12.2', price: 12599000, img: 'gambar/matepad.jpg' },
+            'huawei': { name: 'Huawei Mate XT Ultimate', price: 53499000, img: 'gambar/huawei.jpg' },
+            'samsung tab': { name: 'Samsung Galaxy Tab S10 Ultra', price: 20999000, img: 'gambar/samsungtab.jpg' }
+        };
+
+        // 2. FUNGSI CEK LOGIN (HEADER)
+        function checkLoginStatus() {
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            const authButtons = document.getElementById('auth-buttons');
+            const userIcon = document.getElementById('user-icon');
+
+            if (isLoggedIn === 'true') {
+                if(authButtons) authButtons.style.display = 'none';
+                if(userIcon) userIcon.style.display = 'block';
+            } else {
+                if(authButtons) authButtons.style.display = 'flex';
+                if(userIcon) userIcon.style.display = 'none';
+            }
+        }
+
+        // 3. FUNGSI UPDATE BADGE
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('technoCart')) || [];
+            let totalItems = 0;
+            cart.forEach(item => {
+                totalItems += item.qty;
+            });
+            const cartCount = document.querySelector('.cart-count');
+            if(cartCount) cartCount.textContent = totalItems;
+        }
+
+        // 4. FUNGSI ADD TO CART (DENGAN PROTEKSI LOGIN)
+        function addToCart(productId, isBuyNow = false) {
+            
+            // 1. Cek Login
+            const isLoggedIn = localStorage.getItem('isLoggedIn');
+            if (isLoggedIn !== 'true') {
+                alert('Silakan Masuk atau Daftar terlebih dahulu.');
+                window.location.href = 'login.html';
+                return;
+            }
+
+            const product = productsDB[productId];
+            if(!product) return;
+
+            // 2. Masukkan ke Keranjang
+            let cart = JSON.parse(localStorage.getItem('technoCart')) || [];
+            const existingItem = cart.find(item => item.id === productId);
+            
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    img: product.img,
+                    variant: 'Default',
+                    qty: 1
+                });
+            }
+
+            localStorage.setItem('technoCart', JSON.stringify(cart));
+            updateCartBadge();
+
+            // 3. LOGIKA PINDAH HALAMAN
+            if (isBuyNow === true) {
+                window.location.href = 'checkout.html';
+            } else {
+                alert(`Sukses! ${product.name} masuk keranjang.`);
+            }
+        }
+
+        function buyNow(productId) {
+            const product = productsDB[productId];
+            if (!product) return;
+            let cart = JSON.parse(localStorage.getItem('technoCart')) || [];
+            const existing = cart.find(item => item.id === productId);
+            if(existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    img: product.img,
+                    variant: 'Default',
+                    qty: 1
+                });
+            }
+            localStorage.setItem('technoCart', JSON.stringify(cart));
+            window.location.assign('checkout.html');
+        }
+        
+        function updateCountdown() {
+            const countdownElement = document.getElementById('countdown');
+            if(!countdownElement) return;
+            let time = countdownElement.textContent.split(':');
+            let hours = parseInt(time[0]); let minutes = parseInt(time[1]); let seconds = parseInt(time[2]);
+            if (seconds > 0) { seconds--; } else { if (minutes > 0) { minutes--; seconds = 59; } else { if (hours > 0) { hours--; minutes = 59; seconds = 59; } else { countdownElement.textContent = 'SELESAI'; return; } } }
+            countdownElement.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        setInterval(updateCountdown, 1000);
+
+        function showCategory(brandName) {
+            const allCards = document.querySelectorAll('.product-card');
+            allCards.forEach(card => {
+                const cardBrand = card.getAttribute('data-brand');
+                if (brandName === 'all' || (cardBrand && cardBrand.toLowerCase() === brandName.toLowerCase())) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- BAGIAN YANG DIUBAH: LOGIKA PENCARIAN ---
+        function performSearch() {
+            const keyword = document.getElementById('searchInput').value.toLowerCase();
+            const allCards = document.querySelectorAll('.product-card');
+            
+            allCards.forEach(card => {
+                const title = card.querySelector('.product-title').textContent.toLowerCase();
+                // Jika judul barang mengandung kata kunci, tampilkan. Jika tidak, sembunyikan.
+                if (title.includes(keyword)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Jalankan pencarian saat tombol diklik
+        document.getElementById('searchButton').addEventListener('click', performSearch);
+        
+        // Jalankan pencarian saat menekan tombol "Enter" di keyboard
+        document.getElementById('searchInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        window.addEventListener('pageshow', function() {
+            updateCartBadge();
+            checkLoginStatus();
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartBadge();
+            checkLoginStatus();
+        });
+    </script>
+</body>
+</html>
